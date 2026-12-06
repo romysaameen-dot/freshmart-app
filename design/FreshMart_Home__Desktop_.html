@@ -1,0 +1,538 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshMart — Fresh Groceries Delivered</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="749d366aee05e976===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006B2C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#00873A',
+        'on-primary-container': '#F7FFF2',
+        'secondary': '#3B6842',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#BAECBC',
+        'on-secondary-container': '#133A1A',
+        'tertiary': '#A72D51',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFD9DE',
+        'on-tertiary-container': '#660027',
+        'success': '#006B2C',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFFFFF',
+        'on-background': '#171D16',
+        'surface': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4FCF0',
+        'surface-container': '#E9F0E5',
+        'surface-container-high': '#DDE5D9',
+        'on-surface': '#171D16',
+        'on-surface-variant': '#3E4A3D',
+        'outline': '#6E7B6C',
+        'outline-variant': '#BDCABA',
+        'inverse-surface': '#2B322B',
+        'inverse-on-surface': '#ECF3E7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Alata&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
+        <!-- FreshMart Logo -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">eco</span>
+          </div>
+          <span class="font-headline text-headline-md text-primary tracking-tight" data-design-text-token="headline-md">FreshMart</span>
+        </a>
+
+        <!-- Global Search Bar -->
+        <!-- COMPONENT: searchbar-standard -->
+        <form id="desktop-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center flex-1 max-w-xl rounded-full bg-surface-container-low border border-outline-variant focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 px-4 py-2 gap-2 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">search</span>
+          <input id="search-input-desktop" type="search" aria-label="Search FreshMart products" placeholder="Search apples, milk, rice, detergent..." class="w-full bg-transparent border-none p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+          <button type="submit" aria-label="Submit search" class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Search</span>
+          </button>
+        </form>
+
+        <!-- Primary Navigation & Actions -->
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-md shrink-0">
+          <a href="#categories" class="font-label text-label-lg text-on-surface hover:text-primary px-2 py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Categories</a>
+          <a href="#offers" class="font-label text-label-lg text-on-surface hover:text-primary px-2 py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Offers</a>
+          <a href="#track-order" class="font-label text-label-lg text-on-surface hover:text-primary px-2 py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Track Order</a>
+          <a href="#login" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface hover:text-primary px-3 py-2 rounded-full hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">Sign In</span>
+          </a>
+
+          <!-- Cart Button -->
+          <!-- COMPONENT: button-with-icon -->
+          <button id="cart-button-desktop" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-lg">Cart</span>
+            <!-- COMPONENT: badge-numeric -->
+            <span id="cart-count-desktop" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-surface text-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-section">
+
+      <!-- Promotional Offers Hero -->
+      <section id="offers" aria-labelledby="promo-heading" class="grid grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Main Weekly Offer Banner -->
+        <div class="col-span-8 rounded-xl bg-surface-container-low border border-outline-variant overflow-hidden grid grid-cols-12 items-center">
+          <div class="col-span-7 p-gutter-xl flex flex-col items-start gap-gutter-md">
+            <!-- COMPONENT: badge-promo -->
+            <span data-component-id="badge-promo" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Weekly Offer • 20% OFF</span>
+            </span>
+            <h1 id="promo-heading" class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              Fresh produce delivered to your door
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              Shop farm-fresh fruits, crisp vegetables, pantry staples, and everyday household essentials at neighborhood prices.
+            </p>
+            <div class="flex items-center gap-gutter-md pt-2">
+              <!-- COMPONENT: button-primary -->
+              <a href="#products" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Shop Weekly Deals</span>
+              </a>
+              <!-- COMPONENT: button-secondary -->
+              <a href="#categories" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-lg hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Browse Aisles</span>
+              </a>
+            </div>
+          </div>
+          <div class="col-span-5 h-full min-h-[280px]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6y9XDh1m0YzHtRX7N-0O-zlImTqOthEqStjO0t9CfALaYwWiGmf1nb5bgCNGumjLUCuInG3eyJCPY6_cerK6O_Gup4WVFmYNCcXDeSg31TsVGWLRSnrk4EqFWAtOQDD2Rlzhoqx1I3lwnTKrINrvs6DadkTgYpMxIYWC8LY6e2tbF9WLZ1-c7KmA9LnTpH4hLfrLsVSWfD4zMfGr477hBCJqPw8OvpiJcCsE17pIwVNxOwkFEN-Wro8ku0uE" alt="Fresh organic vegetables, avocados, and tomatoes on a white counter" class="w-full h-full object-cover" data-stitch-original-src="e2e2b37305f5224b===../../images/promo_fresh_harvest.jpg">
+          </div>
+        </div>
+
+        <!-- Side Promo & Fulfillment Cards -->
+        <div class="col-span-4 flex flex-col gap-gutter-md">
+          <!-- COMPONENT: card-elevated-primary -->
+          <article data-component-id="card-elevated-primary" data-component-type="card" data-component-variant="elevated" class="flex-1 rounded-lg bg-primary text-on-primary p-gutter-lg flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Same-Day Delivery</span>
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">local_shipping</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-primary mb-1" data-design-text-token="headline-sm">Free Delivery Over $35.00</h2>
+              <p class="font-body text-body-md text-on-primary-container" data-design-text-token="body-md">Order before 4:00 PM for doorstep delivery today.</p>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex-1 rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Store Pickup</span>
+              <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">storefront</span>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface mb-1" data-design-text-token="headline-sm">Ready in 30 Minutes</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Pick up at FreshMart Oak Street with zero fees.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Categories Section -->
+      <section id="categories" aria-labelledby="categories-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <h2 id="categories-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Shop by Category</h2>
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">4 fresh aisles</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Category 1: Grocery -->
+          <!-- COMPONENT: card-interactive-2 -->
+          <div role="button" tabindex="0" data-category-filter="Grocery" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="category-card h-full cursor-pointer rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change p-gutter-lg flex items-center gap-gutter-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">shopping_basket</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Grocery</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dairy, bakery &amp; pantry</p>
+            </div>
+          </div>
+
+          <!-- Category 2: Fruits -->
+          <!-- COMPONENT: card-interactive-2 -->
+          <div role="button" tabindex="0" data-category-filter="Fruits" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="category-card h-full cursor-pointer rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change p-gutter-lg flex items-center gap-gutter-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">nutrition</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Fruits</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Orchard-fresh &amp; sweet</p>
+            </div>
+          </div>
+
+          <!-- Category 3: Vegetables -->
+          <!-- COMPONENT: card-interactive-2 -->
+          <div role="button" tabindex="0" data-category-filter="Vegetables" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="category-card h-full cursor-pointer rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change p-gutter-lg flex items-center gap-gutter-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">eco</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Vegetables</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Crisp greens &amp; roots</p>
+            </div>
+          </div>
+
+          <!-- Category 4: Household Items -->
+          <!-- COMPONENT: card-interactive-2 -->
+          <div role="button" tabindex="0" data-category-filter="Household Items" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="category-card h-full cursor-pointer rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change p-gutter-lg flex items-center gap-gutter-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">cleaning_services</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Household Items</h3>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Cleaners &amp; paper goods</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Products Section -->
+      <section id="products" aria-labelledby="products-heading" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 id="products-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Fresh Picks for You</h2>
+
+          <!-- Filter Chips -->
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter products by category">
+            <!-- COMPONENT: chip-filter-selected -->
+            <button data-filter="All" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="filter-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">All Items</span>
+            </button>
+            <!-- COMPONENT: chip-filter -->
+            <button data-filter="Grocery" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Grocery</span>
+            </button>
+            <button data-filter="Fruits" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Fruits</span>
+            </button>
+            <button data-filter="Vegetables" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Vegetables</span>
+            </button>
+            <button data-filter="Household Items" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Household Items</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Product 1: Organic Hass Avocados -->
+          <!-- COMPONENT: card-action -->
+          <article data-product-category="Fruits" data-product-name="Organic Hass Avocados" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card h-full rounded-lg bg-surface border border-outline-variant hover:border-primary transition-colors duration-state-change p-gutter-md flex flex-col justify-between gap-3">
+            <div class="flex flex-col gap-3">
+              <div class="relative w-full h-48 rounded-md bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCfuqeMJmpTPzaK-uOgrA9OR-eycGY7hFLiqHWywFsLfoXoMwTXFAC7C5v6hHAu4i5WEVfy08-HCb6geoxUgk_GmXtsgs1_-dqABhcYosK09XRnSQJtfgYlVX620z9h-WbTkjp4rN3vggX7w4bYeSZRQwEDBmnyIbv6RnYNg3AFraUudD__-ZCwdZOWITMa83j4oVhDSl57p-nn5amiemQaWxxCou0O9OO5C5cgULgHj8ayQAT0hw" alt="Organic Hass Avocados" class="w-full h-full object-cover" data-stitch-original-src="2e124f62ebe01a45===../../images/prod_avocados.jpg">
+                <span class="absolute top-2.5 left-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">20% OFF</span>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Organic Hass Avocados</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Ripe, creamy avocados • Pack of 4</p>
+              </header>
+            </div>
+            <footer class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant/50">
+              <span class="font-mono text-mono-md text-primary font-semibold tabular-nums" data-design-text-token="mono-md">$4.99</span>
+              <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm">Add to Cart</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 2: Sweet Red Strawberries -->
+          <!-- COMPONENT: card-action -->
+          <article data-product-category="Fruits" data-product-name="Sweet Red Strawberries" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card h-full rounded-lg bg-surface border border-outline-variant hover:border-primary transition-colors duration-state-change p-gutter-md flex flex-col justify-between gap-3">
+            <div class="flex flex-col gap-3">
+              <div class="relative w-full h-48 rounded-md bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNtJXOWVKrGCR0JcDLegGfh1YAUzQ_zL3j1iEpE2GXAnd0X44SfT2O4T82rFdRG98PfwhnKDvxkCapLwxxKcXuFaxjR7txX4-yghzdb-02gVkA8ciu4nyPukyElEKLNCr7CSRjQkM3Gko-bROH2TnfIvt6xj_eLqzKAc6Nz8Bsp2W2sBIxtufguDLKOnQkTYC2jPmLAvL2SHItMLlUNBaePqSTVZ5HDv_ddp4R774dDy8zhQlHbl-rjw5-" alt="Sweet Red Strawberries" class="w-full h-full object-cover" data-stitch-original-src="c696ba07ae8f6ca4===../../images/prod_strawberries.jpg">
+                <span class="absolute top-2.5 left-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Fresh Today</span>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sweet Red Strawberries</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Hand-picked local berries • 450g punnet</p>
+              </header>
+            </div>
+            <footer class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant/50">
+              <span class="font-mono text-mono-md text-primary font-semibold tabular-nums" data-design-text-token="mono-md">$3.49</span>
+              <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm">Add to Cart</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 3: Baby Spinach Leaves -->
+          <!-- COMPONENT: card-action -->
+          <article data-product-category="Vegetables" data-product-name="Baby Spinach Leaves" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card h-full rounded-lg bg-surface border border-outline-variant hover:border-primary transition-colors duration-state-change p-gutter-md flex flex-col justify-between gap-3">
+            <div class="flex flex-col gap-3">
+              <div class="relative w-full h-48 rounded-md bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMt0KkALzxG9l2_5QTerJS_G4jLEYjr4qTYrZSbJZCDd5FtrqhRoYKRWPsAJRRK4ZxofPqCPTv0e0sSvQaDU3FewtP7z8QdBlex0421ppzN_TR8BBfTxLdQiolw-5K5aER_FQ9BYMyp1GHfE8somf4TXg61zMkB5MuNk6Aj0q1euvmhmYO69vhyP1AFEfG1eDh1SqbkIZnGGBF8XAnLV6CM4OUGzzry-MmPk99xqEMIDadqu-V" alt="Baby Spinach Leaves" class="w-full h-full object-cover" data-stitch-original-src="d9343d5d526dae0b===../../images/prod_spinach.jpg">
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Baby Spinach Leaves</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Triple-washed tender greens • 250g bag</p>
+              </header>
+            </div>
+            <footer class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant/50">
+              <span class="font-mono text-mono-md text-primary font-semibold tabular-nums" data-design-text-token="mono-md">$2.79</span>
+              <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm">Add to Cart</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 4: Farm Fresh Whole Milk -->
+          <!-- COMPONENT: card-action -->
+          <article data-product-category="Grocery" data-product-name="Farm Fresh Whole Milk" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card h-full rounded-lg bg-surface border border-outline-variant hover:border-primary transition-colors duration-state-change p-gutter-md flex flex-col justify-between gap-3">
+            <div class="flex flex-col gap-3">
+              <div class="relative w-full h-48 rounded-md bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDw8RpGdE71g0sj5nA9FPAH8pVY9zA3TB7Y7ftTlFbtx_XBf8XBu8PKM8CuhkLfCZg9KkvJj54F5qDIWx4g45enGuig8jXmEJTVZ3NoMkc7RKLVOdVW5SilDes_wYQ75-R3Gc3auyR_a1gFuxZZcUI273syDLK0QtLrEJPYxccw1FwhJu584QQvyDviLLxLMOTNWtuorKeDgiXcWOWk08jrEZoUeh2wTpBPtVcta_lnVtMP" alt="Farm Fresh Whole Milk" class="w-full h-full object-cover" data-stitch-original-src="2f9d4bb607bebd67===../../images/prod_milk.jpg">
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Farm Fresh Whole Milk</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Grass-fed pasteurized milk • 1 L bottle</p>
+              </header>
+            </div>
+            <footer class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant/50">
+              <span class="font-mono text-mono-md text-primary font-semibold tabular-nums" data-design-text-token="mono-md">$3.99</span>
+              <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm">Add to Cart</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 5: Artisan Sourdough Loaf -->
+          <!-- COMPONENT: card-action -->
+          <article data-product-category="Grocery" data-product-name="Artisan Sourdough Loaf" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card h-full rounded-lg bg-surface border border-outline-variant hover:border-primary transition-colors duration-state-change p-gutter-md flex flex-col justify-between gap-3">
+            <div class="flex flex-col gap-3">
+              <div class="relative w-full h-48 rounded-md bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2FNUNvvuNSvEQrILaxuLcKN-A8PIxQIXQpQtWd-s4LRWvaDDk0GjA41r4bpsObrT_qBMOAjrfmV8DzGl147uhXJDgN_LXpe2hF1G1xeoppj7aA8afYmYMNXYJoHsChOdxHdGZngAF0gr_nX6yBmijlEUtApxNoLUc_nDbXuskTHly65fWt1usjDAXhJUCBpuWbHlm4JpqncRbTrG2Y4xd_XpyWYwjYyuk6PfZ3vP26jL7uw" alt="Artisan Sourdough Loaf" class="w-full h-full object-cover" data-stitch-original-src="d172925ea132ea7b===../../images/prod_bread.jpg">
+                <span class="absolute top-2.5 left-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Baked Daily</span>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Artisan Sourdough Loaf</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Crisp crust &amp; soft crumb • 600g loaf</p>
+              </header>
+            </div>
+            <footer class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant/50">
+              <span class="font-mono text-mono-md text-primary font-semibold tabular-nums" data-design-text-token="mono-md">$4.50</span>
+              <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm">Add to Cart</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 6: Plant-Based Dish Soap -->
+          <!-- COMPONENT: card-action -->
+          <article data-product-category="Household Items" data-product-name="Plant-Based Dish Soap" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card h-full rounded-lg bg-surface border border-outline-variant hover:border-primary transition-colors duration-state-change p-gutter-md flex flex-col justify-between gap-3">
+            <div class="flex flex-col gap-3">
+              <div class="relative w-full h-48 rounded-md bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAklQMrzJIfaRdLfD55n7zu89hIWjlmx3A_yWkOD2fBA3pNAMhmh14w3O6bWRf-ZPBaFT6zLPrs9h5GXTzuKket6PaYl48gvA1SZE3nsr7_mYv3RXI__JbGvaoOLLlFHGgCQz8qmqX7W6S0irDVQ0lGjgPt8nbTdIcyvrUrGaz7OOczXTGH908pjV62qbhW_MYpi1d4ERyTbwnXZ7buNzSD_r4oYfUWEVms--lp1zKhO0ZJSR1KnQak" alt="Plant-Based Dish Soap" class="w-full h-full object-cover" data-stitch-original-src="61d215f0964329e6===../../images/prod_dish_soap.jpg">
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Plant-Based Dish Soap</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Gentle citrus &amp; aloe formula • 500 ml</p>
+              </header>
+            </div>
+            <footer class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant/50">
+              <span class="font-mono text-mono-md text-primary font-semibold tabular-nums" data-design-text-token="mono-md">$5.29</span>
+              <button type="button" class="add-to-cart-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm">Add to Cart</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-low mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">eco</span>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">FreshMart</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">• Fresh groceries &amp; daily essentials</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#offers" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Weekly Offers</a>
+          <a href="#track-order" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Order Tracking</a>
+          <a href="#admin" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Store Portal</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var cartCount = 3;
+      var cartBadge = document.querySelector('#cart-count-desktop span');
+      var addButtons = document.querySelectorAll('.add-to-cart-btn');
+      var filterChips = document.querySelectorAll('.filter-chip');
+      var categoryCards = document.querySelectorAll('.category-card');
+      var productCards = document.querySelectorAll('.product-card');
+      var searchForm = document.getElementById('desktop-search-form');
+      var searchInput = document.getElementById('search-input-desktop');
+
+      function applyFilter(category, query) {
+        var normalizedQuery = (query || '').trim().toLowerCase();
+        productCards.forEach(function (card) {
+          var cardCat = card.getAttribute('data-product-category');
+          var cardName = (card.getAttribute('data-product-name') || '').toLowerCase();
+          var matchesCat = category === 'All' || cardCat === category;
+          var matchesQuery = !normalizedQuery || cardName.indexOf(normalizedQuery) !== -1 || cardCat.toLowerCase().indexOf(normalizedQuery) !== -1;
+          card.style.display = (matchesCat && matchesQuery) ? '' : 'none';
+        });
+      }
+
+      function setActiveChip(category) {
+        filterChips.forEach(function (chip) {
+          var isSelected = chip.getAttribute('data-filter') === category;
+          chip.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            chip.className = 'filter-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change';
+          } else {
+            chip.className = 'filter-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary font-label text-label-lg transition-colors duration-state-change';
+          }
+        });
+      }
+
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var cat = chip.getAttribute('data-filter');
+          setActiveChip(cat);
+          applyFilter(cat, searchInput.value);
+        });
+      });
+
+      categoryCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          var cat = card.getAttribute('data-category-filter');
+          setActiveChip(cat);
+          applyFilter(cat, searchInput.value);
+          document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      searchForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        applyFilter('All', searchInput.value);
+        setActiveChip('All');
+      });
+
+      searchInput.addEventListener('input', function () {
+        applyFilter('All', searchInput.value);
+        setActiveChip('All');
+      });
+
+      addButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          cartCount += 1;
+          if (cartBadge) cartBadge.textContent = String(cartCount);
+          var label = btn.querySelector('span[data-design-text-token="label-sm"]');
+          if (label) {
+            var prev = label.textContent;
+            label.textContent = 'Added';
+            setTimeout(function () { label.textContent = prev; }, 900);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

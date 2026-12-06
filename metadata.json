@@ -1,0 +1,6 @@
+{
+  "name": "FreshMart — Fresh Groceries Delivered",
+  "description": "Online neighborhood grocery storefront for farm-fresh produce, dairy, bakery, and household essentials with same-day delivery and store pickup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
